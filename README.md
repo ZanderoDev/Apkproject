@@ -72,7 +72,22 @@ $env:Path += ";$env:ANDROID_HOME\platform-tools"
 
 NDK dipasang dari Android Studio → SDK Manager → SDK Tools → NDK (Side by side).
 
-## Build 32-bit
+## Build di GitHub Actions
+
+Workflow [`.github/workflows/build-apk.yml`](.github/workflows/build-apk.yml) memasang JDK 17, Android SDK 34, NDK r26, Rust, dan `cargo-ndk`, lalu mengunggah APK `armeabi-v7a`.
+
+Action jalan saat ada push ke branch `main` atau `gemini-go`. Workflow lama hanya memantau `main`, jadi push ke `gemini-go` tidak pernah membangun apa-apa. Runner GitHub juga tidak diandaikan sudah punya NDK.
+
+Setelah push:
+
+1. Buka tab **Actions** di repo.
+2. Pilih run **Build APK (armeabi-v7a)**.
+3. Unduh artifact `gemini-go-armeabi-v7a`.
+4. Pasang `app-release.apk` yang ada di dalam artifact itu: `adb install -r app-release.apk`.
+
+Tombol **Run workflow** hanya muncul setelah file workflow ini ada di branch default (`main`).
+
+## Build 32-bit di komputer sendiri
 
 Dari folder `gemini-go`:
 
